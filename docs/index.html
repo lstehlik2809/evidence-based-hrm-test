@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://evidence-hrm-responses.ludek-stehlik.workers.dev; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Evidence-Based HRM Knowledge Test · Luděk Stehlík</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="export.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><circle cx="4" cy="21" r="3"/><circle cx="12" cy="12" r="4"/><circle cx="11" cy="27" r="2"/><circle cx="20" cy="21" r="5"/><circle cx="23" cy="5" r="3"/><circle cx="29" cy="14" r="3" fill="#db650e"/></svg>People Analytics</div>
+  <a href="https://www.linkedin.com/in/ludekstehlik/" target="_blank" rel="noopener">Luděk Stehlík ↗</a>
+</div></header>
+<main class="wrap">
+<h1>Evidence-Based HRM Knowledge Test</h1>
+<nav aria-label="Test views"><button data-view="test" aria-current="page">Test</button><button data-view="results" disabled>Results</button><button data-view="detail" disabled>Detailed results</button></nav>
+<section id="test">
+  <aside>
+    <div class="line"><strong id="count" aria-live="polite"></strong><button class="link" id="skip">Find next blank</button></div>
+    <progress max="35" value="0" aria-label="Statements answered"></progress>
+    <div id="areas"></div>
+    <select aria-label="Jump to area" id="jump"></select>
+    <p class="hint">Compare your score with 959 HR professionals in the original study, then review the evidence for each statement.</p>
+  </aside>
+  <div>
+    <p class="intro">Decide whether each statement is true or false. Choose <b>Uncertain</b> if you’re unsure. Only correct answers earn a point.</p>
+    <form id="questions" autocomplete="off"></form>
+    <div class="submitbox"><p id="privacy"></p><button id="submit" class="primary">Submit answers →</button></div>
+  </div>
+</section>
+<section id="results" hidden>
+  <div id="summary"></div>
+  <div class="line actions"><button data-view="detail" class="primary">Review your answers →</button><span id="save" role="status"></span></div>
+  <figure><figcaption><h2>How did the study participants score?</h2><p id="comparison"></p></figcaption>
+  <img src="distribution.png" width="756" height="491" alt="The distribution peaks at 20 correct answers, where nearly 12% of the original study participants scored."></figure>
+</section>
+<section id="detail" hidden>
+  <h2>Detailed results</h2>
+  <p>Review your submitted answers against the 2002 study. Expand a statement to see the research evidence and possible contingencies.</p>
+  <div class="tools">
+    <label>Search all fields<input id="search" type="search" placeholder="e.g. leadership"></label>
+    <label>HRM area<select id="category"><option value="">All areas</option></select></label>
+    <label>Result<select id="outcome"><option value="">All results</option><option>Correct</option><option>Incorrect</option><option>Uncertain</option><option>Not answered</option></select></label>
+    <button id="clear">Clear filters</button>
+  </div>
+  <details id="more"><summary>More filters</summary><div class="tools">
+    <label>Statement<input type="search" id="statement"></label>
+    <label>Your answer<select id="your"><option value="">Any</option><option>TRUE</option><option>FALSE</option><option>UNCERTAIN</option><option>NOT ANSWERED</option></select></label>
+    <label>Correct answer<select id="key"><option value="">Any</option><option>TRUE</option><option>FALSE</option></select></label>
+    <label>Study minimum (%)<input type="number" min="0" max="100" id="min"></label>
+    <label>Study maximum (%)<input type="number" min="0" max="100" id="max"></label>
+    <label>Research evidence<input type="search" id="evidence"></label>
+    <label>Possible contingencies<input type="search" id="notes"></label>
+  </div></details>
+  <div class="line actions"><strong id="found" role="status"></strong>
+    <div class="buttons"><button id="expand">Expand all</button><button id="copy">Copy</button><button id="csv">CSV</button><button id="excel">Excel</button></div></div>
+  <div class="line"><label>Sort by <select id="sort"><option value="n">Item number</option><option value="area">Category</option><option value="answer">Your answer</option><option value="correct">Correct answer</option><option value="rate">Study % correct</option><option value="evidence">Research evidence</option><option value="notes">Possible contingencies</option></select></label><button id="order">Ascending ↑</button></div>
+  <div id="rows"></div>
+  <div class="line actions"><label>Rows <select id="limit"><option>5</option><option>20</option><option selected>35</option><option>50</option></select></label>
+    <div class="buttons"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<footer>
+  <h2>About the test</h2>
+  <p>The statements, answers and comparison scores come from <a target="_blank" rel="noopener" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/hrm.10029">Rynes, Colbert &amp; Brown (2002)</a>. The 959 participants were mostly HR managers with an average of 13.8 years of HR experience.</p>
+  <p>The answer key reflects evidence available in 2002. Some findings may have changed since then. For example, <a target="_blank" rel="noopener" href="https://psycnet.apa.org/record/2022-17327-001">Sackett et al. (2022)</a> revised estimates of how well selection procedures predict job performance. If you spot a discrepancy, please <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ludekstehlik/">let me know</a>.</p>
+</footer>
+</main></body></html>

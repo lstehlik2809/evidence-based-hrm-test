@@ -1,0 +1,13 @@
+name = "evidence-hrm-responses"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "351202"
+simple = { limit = 6, period = 60 }
